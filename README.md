@@ -2,7 +2,7 @@
 
 Looping 16-second, 1920×1080 ads for in-store TV screens, built with [HyperFrames](https://hyperframes.heygen.com): the client's video plus a featured-product column and a product bar, all filled in from data.
 
-- **`template/`**: the master template. Copy it for each new client. Its README explains the workflow (in Portuguese).
+- **`template/`**: the master template. Copy it for each new client. Its README explains the workflow.
 - **`demo/`**: a ready-to-run example (the fictional brand FRESHWAY), with a one-command way to tailor it live.
 
 ## Run the demo
