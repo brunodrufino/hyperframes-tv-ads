@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" data-resolution="landscape" data-composition-variables="[{&quot;id&quot;:&quot;name&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;Variant id (file name)&quot;,&quot;default&quot;:&quot;demo&quot;},{&quot;id&quot;:&quot;brand&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;Brand&quot;,&quot;default&quot;:&quot;FRESHWAY&quot;},{&quot;id&quot;:&quot;barTitle&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;Bar title&quot;,&quot;default&quot;:&quot;Weekend specials&quot;},{&quot;id&quot;:&quot;featuredLabel&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;Featured label&quot;,&quot;default&quot;:&quot;Hot deal&quot;},{&quot;id&quot;:&quot;accent&quot;,&quot;type&quot;:&quot;color&quot;,&quot;label&quot;:&quot;Accent colour&quot;,&quot;default&quot;:&quot;#ff1a1f&quot;},{&quot;id&quot;:&quot;products&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;Products (JSON list)&quot;,&quot;default&quot;:&quot;[{\&quot;name\&quot;:\&quot;Sunrise Oats & Honey\&quot;,\&quot;price\&quot;:\&quot;$3.99\&quot;,\&quot;old\&quot;:\&quot;$5.49\&quot;,\&quot;img\&quot;:\&quot;assets/cereal-sunrise.png\&quot;},{\&quot;name\&quot;:\&quot;Fizzy Citrus Soda\&quot;,\&quot;price\&quot;:\&quot;$0.79\&quot;,\&quot;old\&quot;:\&quot;$1.19\&quot;,\&quot;img\&quot;:\&quot;assets/soda-fizzy-citrus.png\&quot;},{\&quot;name\&quot;:\&quot;Insulated Bottle 750ml\&quot;,\&quot;price\&quot;:\&quot;$19.99\&quot;,\&quot;old\&quot;:\&quot;$29.99\&quot;,\&quot;img\&quot;:\&quot;assets/bottle-insulated.png\&quot;},{\&quot;name\&quot;:\&quot;Pure Aqua Spring Water\&quot;,\&quot;price\&quot;:\&quot;$0.99\&quot;,\&quot;old\&quot;:\&quot;\&quot;,\&quot;img\&quot;:\&quot;assets/water-pure-aqua.png\&quot;}]&quot;}]">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, height=1080">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #0d0e12;
+        --panel: #181a20;
+        --line: #2a2d35;
+        --ink: #f5f5f0;
+        --muted: #a2a5ad;
+        --accent: #ffcc33;
+        --font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--panel); }
+      #root { position: relative; width: 100%; height: 100%; font-family: var(--font); color: var(--ink); overflow: hidden; }
+      .clip { position: absolute; inset: 0; }
+
+      /* main video: full screen, squeezed into the top-left window */
+      #main-video {
+        width: 1920px; height: 1080px; object-fit: cover;
+        transform-origin: 0 0; border-radius: 0;
+      }
+
+      /* brand bug, sits over the video */
+      #bug {
+        position: absolute; top: 56px; left: 64px; right: auto; bottom: auto;
+        font-size: 34px; font-weight: 800; letter-spacing: 0.14em;
+        padding: 14px 26px; border-radius: 14px;
+        background: rgba(13, 14, 18, 0.72);
+      }
+      #bug span { color: var(--accent); }
+
+      /* right column: featured product */
+      #side {
+        position: absolute; left: 1440px; top: 0; width: 480px; height: 810px;
+        background: var(--panel); border-left: 3px solid var(--accent);
+        overflow: hidden;
+      }
+      #side-label {
+        position: absolute; top: 40px; left: 0; right: 0; margin: 0 auto; width: fit-content; z-index: 4;
+        font-size: 28px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+        color: var(--ground); background: var(--accent); padding: 8px 18px; border-radius: 10px;
+        box-shadow: 0 0 0 3px var(--ground);
+      }
+      /* featured product: centred stage on top, name + price anchored at the bottom */
+      .feat {
+        position: absolute; inset: 0; opacity: 0;
+        display: flex; flex-direction: column; align-items: center;
+        padding: 104px 32px 44px; text-align: center;
+      }
+      .stage { position: relative; width: 100%; flex: 1; display: flex; align-items: center; justify-content: center; }
+      .spot {
+        position: absolute; left: 50%; top: 50%; width: 420px; height: 420px; margin: -210px 0 0 -210px; border-radius: 50%;
+        background: radial-gradient(circle, color-mix(in srgb, var(--accent) 34%, transparent) 0%, transparent 66%);
+      }
+      .floor {
+        position: absolute; left: 50%; bottom: 8px; width: 260px; height: 34px; margin-left: -130px; border-radius: 50%;
+        background: radial-gradient(ellipse, rgba(0, 0, 0, 0.6) 0%, transparent 70%);
+      }
+      .feat img {
+        position: relative; width: 340px; height: 380px; object-fit: contain;
+        filter: drop-shadow(0 0 26px rgba(255, 255, 255, 0.14));
+      }
+      .info { width: 100%; }
+      .feat .fname {
+        font-size: 36px; font-weight: 700; line-height: 1.12; min-height: 81px;
+        display: flex; align-items: flex-end; justify-content: center;
+      }
+      .feat .fold { font-size: 28px; color: var(--muted); text-decoration: line-through; margin-top: 10px; min-height: 34px; }
+      .feat .fprice { font-size: 88px; font-weight: 800; letter-spacing: -0.03em; color: var(--accent); line-height: 1.05; }
+      #wipe { position: absolute; inset: 0; z-index: 3; background: var(--accent); transform: scaleY(0); }
+
+      /* bottom bar: products passing */
+      #bar {
+        position: absolute; left: 0; top: 810px; width: 1920px; height: 270px;
+        background: var(--panel); border-top: 3px solid var(--accent);
+        overflow: hidden;
+      }
+      #bar-title {
+        position: absolute; left: 0; top: 0; bottom: 0; width: 320px; z-index: 2;
+        background: var(--accent); color: var(--ground);
+        display: flex; align-items: center; padding: 0 40px;
+        font-size: 46px; font-weight: 800; line-height: 1.05;
+      }
+      #strip-mask { position: absolute; left: 320px; right: 0; top: 0; bottom: 0; overflow: hidden; }
+      #strip { position: absolute; left: 0; top: 0; height: 100%; display: flex; align-items: center; gap: 24px; padding-left: 24px; }
+      .card {
+        flex: 0 0 auto; width: 440px; height: 210px; border-radius: 20px;
+        background: #20232b; display: flex; align-items: center; gap: 20px; padding: 0 24px;
+      }
+      .card img { width: 150px; height: 150px; object-fit: contain; filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.14)); flex: 0 0 auto; }
+      .card .cname { font-size: 30px; font-weight: 600; line-height: 1.1; }
+      .card .cprice { font-size: 46px; font-weight: 800; color: var(--accent); margin-top: 6px; }
+    </style>
+  </head>
+  <body>
+    <div style="--accent: #ff1a1f" data-hf-id="hf-dr1f" id="root" data-composition-id="main" data-start="0" data-duration="16" data-width="1920" data-height="1080">
+      <video data-hf-id="hf-86r3" id="main-video" class="clip" src="assets/client-video.mp4" muted data-start="0" data-duration="16" data-track-index="0"></video>
+
+      <div data-hf-id="hf-6bup" id="side" class="clip" data-start="0" data-duration="16" data-track-index="1">
+        <div data-hf-id="hf-0t4h" id="side-label"></div>
+        <div data-hf-id="hf-omfg" id="wipe"></div>
+      </div>
+
+      <div data-hf-id="hf-tcre" id="bar" class="clip" data-start="0" data-duration="16" data-track-index="2">
+        <div data-hf-id="hf-i8zx" id="bar-title"></div>
+        <div data-hf-id="hf-wjk2" id="strip-mask"><div data-hf-id="hf-7js5" id="strip"></div></div>
+      </div>
+
+      <div data-hf-id="hf-dw14" id="bug" class="clip" data-start="0" data-duration="16" data-track-index="3"></div>
+    </div>
+
+    <script>
+      const v = window.__hyperframes.getVariables();
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+      const products = Array.isArray(v.products) ? v.products : JSON.parse(v.products);
+
+      document.documentElement.style.setProperty("--accent", v.accent);
+      const [first, ...rest] = v.brand.split(" ");
+      $("bug").innerHTML = esc(first) + (rest.length ? " <span>" + esc(rest.join(" ")) + "</span>" : "");
+      $("side-label").textContent = v.featuredLabel;
+      $("bar-title").textContent = v.barTitle;
+
+      // featured column: first 3 products, one at a time
+      const featured = products.slice(0, 3);
+      featured.forEach((p, i) => {
+        const el = document.createElement("div");
+        el.className = "feat";
+        el.id = "feat-" + i;
+        el.innerHTML =
+          '<div class="stage"><div class="spot"></div><div class="floor"></div><img src="' + esc(p.img) + '" alt=""></div>' +
+          '<div class="info"><div class="fname">' + esc(p.name) + "</div>" +
+          '<div class="fold">' + (p.old ? "was " + esc(p.old) : "") + "</div>" +
+          '<div class="fprice">' + esc(p.price) + "</div></div>";
+        $("side").insertBefore(el, $("wipe"));
+      });
+
+      // bar: all products in a row (repeated, so the row never runs out)
+      const card = (p, k) =>
+        '<div class="card"' + (k < products.length ? ' id="card-' + k + '"' : "") + '><img src="' + esc(p.img) + '" alt=""><div>' +
+        '<div class="cname">' + esc(p.name) + '</div><div class="cprice">' + esc(p.price) + "</div></div></div>";
+      $("strip").innerHTML = products.concat(products).map(card).join("");
+      const STEP = 440 + 24; // card width + gap
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // 0 → 2.5 s: full-screen video. 2.5 → 3.3 s: squeeze into the T/L layout.
+      const S = 1440 / 1920; // 1440×810 window, still 16:9
+      tl.set("#side", { x: 490 }, 0);
+      tl.set("#bar", { y: 280 }, 0);
+      tl.to("#main-video", { scale: S, x: 0, y: 0, duration: 1.797, ease: "power3.inOut" }, 2.5);
+      tl.to("#bug", { x: -20, y: -20, scale: 0.85, transformOrigin: "0 0", duration: 0.8, ease: "power3.inOut" }, 2.5);
+      tl.to("#side", { x: 0, duration: 0.7, ease: "power3.out" }, 2.85);
+      tl.to("#bar", { y: 0, duration: 0.7, ease: "power3.out" }, 2.95);
+
+      // featured products, ~3.2 s each
+      const slots = [3.35, 6.6, 9.85];
+
+      // the bar follows the featured column: the same product slides to the front and lights up
+      tl.set("#strip", { x: 0 }, 0);
+      featured.forEach((_, i) => {
+        const t = slots[i];
+        if (i > 0) {
+          tl.to("#strip", { x: -i * STEP, duration: 0.6, ease: "power3.inOut" }, t - 0.3);
+          tl.to("#card-" + (i - 1), { opacity: 0, duration: 0.3, ease: "power1.in" }, t - 0.3); // card leaving on the left
+        }
+        tl.fromTo("#card-" + i,
+          { boxShadow: "inset 0 0 0 0px " + v.accent, backgroundColor: "#20232b" },
+          { boxShadow: "inset 0 0 0 4px " + v.accent, backgroundColor: "#2a2e38", duration: 0.3, ease: "power2.out" }, t);
+        if (i < featured.length - 1)
+          tl.to("#card-" + i, { boxShadow: "inset 0 0 0 0px " + v.accent, backgroundColor: "#20232b", duration: 0.3, ease: "power2.in" }, slots[i + 1] - 0.35);
+      });
+      // price count-up: "$24.99" → $0.00 … $24.99 (keeps currency and decimal separator)
+      const priceParts = (str) => {
+        const m = String(str).match(/^(\D*?)(\d+)([.,])(\d{2})(\D*)$/);
+        return m ? { pre: m[1], sep: m[3], suf: m[5], value: parseFloat(m[2] + "." + m[4]) } : null;
+      };
+
+      featured.forEach((p, i) => {
+        const T = slots[i];
+        const f = "#feat-" + i;
+        const t0 = i === 0 ? 3.2 : T; // first one rides in with the column
+
+        if (i === 0) {
+          tl.set(f, { opacity: 1 }, 3.0);
+        } else {
+          // accent wipe: rises over the old product, swaps, then pulls away upwards
+          const prev = "#feat-" + (i - 1);
+          tl.to(prev + " img", { x: -120, rotation: -10, opacity: 0, duration: 0.35, ease: "power2.in" }, T - 0.45);
+          tl.fromTo("#wipe", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.32, ease: "power3.in", immediateRender: false }, T - 0.32);
+          tl.set(prev, { opacity: 0 }, T);
+          tl.set(f, { opacity: 1 }, T);
+          tl.fromTo("#wipe", { scaleY: 1, transformOrigin: "50% 0%" }, { scaleY: 0, duration: 0.4, ease: "power3.out", immediateRender: false }, T);
+        }
+
+        // product enters: light blooms, product spins in from the right and settles
+        tl.fromTo(f + " .spot", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: "power2.out" }, t0 + 0.05);
+        tl.fromTo(f + " img", { x: 150, rotation: 14, scale: 0.75, opacity: 0 }, { x: 0, rotation: 0, scale: 1, opacity: 1, duration: 0.8, ease: "back.out(1.5)" }, t0 + 0.08);
+        tl.fromTo(f + " .floor", { scaleX: 0.3, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.6, ease: "power2.out" }, t0 + 0.3);
+        tl.fromTo(f + " .info > div", { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out", stagger: 0.08 }, t0 + 0.22);
+
+        // price counts up
+        const pp = priceParts(p.price);
+        if (pp) {
+          const priceEl = document.querySelector(f + " .fprice");
+          const counter = { n: 0 };
+          tl.fromTo(counter, { n: 0 }, {
+            n: pp.value, duration: 0.8, ease: "power2.out",
+            onUpdate: () => { priceEl.textContent = pp.pre + counter.n.toFixed(2).replace(".", pp.sep) + pp.suf; },
+          }, t0 + 0.32);
+        }
+
+        // gentle float while on show
+        tl.to(f + " img", { y: -12, duration: 1.1, ease: "sine.inOut", yoyo: true, repeat: 1 }, t0 + 0.9);
+      });
+
+      // 13.2 → 14 s: back to full screen, so the loop restarts cleanly
+      tl.to("#side", { x: 490, duration: 0.5, ease: "power3.in" }, 13.2);
+      tl.to("#bar", { y: 280, duration: 0.5, ease: "power3.in" }, 13.25);
+      tl.to("#main-video", { scale: 1, x: 0, y: 0, duration: 0.8, ease: "power3.inOut" }, 13.4);
+      tl.to("#bug", { x: 0, y: 0, scale: 1, duration: 0.8, ease: "power3.inOut" }, 13.4);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "demo",
+  "brand": "FRESHWAY",
+  "barTitle": "Weekend specials",
+  "featuredLabel": "Hot deal",
+  "accent": "#3ddc84",
+  "products": [
+    { "name": "Sunrise Oats & Honey",   "price": "$3.99",  "old": "$5.49",  "img": "assets/cereal-sunrise.png" },
+    { "name": "Fizzy Citrus Soda",      "price": "$0.79",  "old": "$1.19",  "img": "assets/soda-fizzy-citrus.png" },
+    { "name": "Insulated Bottle 750ml", "price": "$19.99", "old": "$29.99", "img": "assets/bottle-insulated.png" },
+    { "name": "Pure Aqua Spring Water", "price": "$0.99",  "old": "",       "img": "assets/water-pure-aqua.png" }
+  ]
+}

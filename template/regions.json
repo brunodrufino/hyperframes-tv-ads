@@ -1,0 +1,20 @@
+{
+  "rows": [
+    {
+      "name": "us",
+      "brand": "NOVA MARKET",
+      "barTitle": "Deals of the week",
+      "featuredLabel": "Featured",
+      "accent": "#ffcc33",
+      "products": "[{\"name\":\"Insulated Bottle 750ml\",\"price\":\"$24.99\",\"old\":\"$34.99\",\"img\":\"assets/bottle-insulated.png\"},{\"name\":\"Pure Aqua Spring Water\",\"price\":\"$1.29\",\"old\":\"$1.79\",\"img\":\"assets/water-pure-aqua.png\"},{\"name\":\"Sunrise Oats & Honey\",\"price\":\"$4.49\",\"old\":\"$5.99\",\"img\":\"assets/cereal-sunrise.png\"},{\"name\":\"Fizzy Citrus Soda\",\"price\":\"$0.99\",\"old\":\"\",\"img\":\"assets/soda-fizzy-citrus.png\"}]"
+    },
+    {
+      "name": "uk",
+      "brand": "NOVA MARKET",
+      "barTitle": "This week's offers",
+      "featuredLabel": "Top pick",
+      "accent": "#5ee6ff",
+      "products": "[{\"name\":\"Insulated Bottle 750ml\",\"price\":\"£19.99\",\"old\":\"£27.99\",\"img\":\"assets/bottle-insulated.png\"},{\"name\":\"Pure Aqua Spring Water\",\"price\":\"£0.89\",\"old\":\"£1.25\",\"img\":\"assets/water-pure-aqua.png\"},{\"name\":\"Sunrise Oats & Honey\",\"price\":\"£3.29\",\"old\":\"£4.50\",\"img\":\"assets/cereal-sunrise.png\"},{\"name\":\"Fizzy Citrus Soda\",\"price\":\"£0.75\",\"old\":\"\",\"img\":\"assets/soda-fizzy-citrus.png\"}]"
+    }
+  ]
+}
